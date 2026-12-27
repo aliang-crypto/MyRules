@@ -9,19 +9,159 @@
 # 原则：只收录本人在用的，用一个加一个，保持精简。
 # 加新域名时：对号入座放到对应分类下，没有合适分类就新建一个。
 # 适用平台：Shadowrocket / Surge
+# 2026-12-27 扩充：常用国内 App 核心域名后缀按类别补齐，
+# 避免落到后面 China 大列表/GEOIP 海外解析导致国内 App 打开慢。
 # ==========================================
 
-# --- 银行金融类（银行/证券/保险/支付，风控查 IP 最严） ---
+# --- 银行金融类（银行/支付，风控查 IP 最严） ---
 # 注意：建行 App 做 VPN 隧道检测（2026-10-11 实测：直连规则无效，
 # 关小火箭才不弹），用建行时须手动关 VPN，规则层面无解。
+# 支付
+# 支付宝
+DOMAIN-SUFFIX,alipay.com
+# 微信支付（财付通）
+DOMAIN-SUFFIX,tenpay.com
+# 云闪付（中国银联）
+DOMAIN-SUFFIX,unionpay.com
+# 云闪付
+DOMAIN-SUFFIX,95516.com
+# 银行 18 家（国有大行 + 主要股份制）
+# 工商银行
+DOMAIN-SUFFIX,icbc.com.cn
+# 农业银行
+DOMAIN-SUFFIX,abchina.com.cn
+# 中国银行
+DOMAIN-SUFFIX,boc.cn
+# 建设银行
 DOMAIN-SUFFIX,ccb.com
+# 交通银行
+DOMAIN-SUFFIX,bankcomm.com
+# 邮储银行
+DOMAIN-SUFFIX,psbc.com
+# 招商银行
+DOMAIN-SUFFIX,cmbchina.com
+# 浦发银行
+DOMAIN-SUFFIX,spdb.com.cn
+# 兴业银行
+DOMAIN-SUFFIX,cib.com.cn
+# 民生银行
+DOMAIN-SUFFIX,cmbc.com.cn
+# 平安银行
+DOMAIN-SUFFIX,pingan.com
+# 光大银行
+DOMAIN-SUFFIX,cebbank.com
+# 中信银行
+DOMAIN-SUFFIX,citicbank.com
+# 华夏银行
+DOMAIN-SUFFIX,hxb.com.cn
+# 广发银行
+DOMAIN-SUFFIX,cgbchina.com.cn
+# 浙商银行
+DOMAIN-SUFFIX,czbank.com
+# 渤海银行
+DOMAIN-SUFFIX,cbhb.com.cn
+# 恒丰银行
+DOMAIN-SUFFIX,hfbank.com.cn
+
+# --- 金融平台类（行情/资讯） ---
+# 同花顺
+DOMAIN-SUFFIX,10jqka.com.cn
+# 东方财富
+DOMAIN-SUFFIX,eastmoney.com
+# 雪球
+DOMAIN-SUFFIX,xueqiu.com
+
+# --- 购物类 ---
+# 淘宝
+DOMAIN-SUFFIX,taobao.com
+# 天猫
+DOMAIN-SUFFIX,tmall.com
+# 淘宝/天猫/支付宝图片与静态资源
+DOMAIN-SUFFIX,alicdn.com
+# 阿里巴巴
+DOMAIN-SUFFIX,alibaba.com
+# 京东
+DOMAIN-SUFFIX,jd.com
+# 拼多多
+DOMAIN-SUFFIX,pinduoduo.com
+# 拼多多
+DOMAIN-SUFFIX,yangkeduo.com
+# 闲鱼
+DOMAIN-SUFFIX,goofish.com
+# 得物
+DOMAIN-SUFFIX,dewu.com
+
+# --- 通讯社交类 ---
+# 注意：不用裸 qq.com（太宽），微信/QQ 用具体后缀
+# 微信
+DOMAIN-SUFFIX,weixin.qq.com
+# 微信
+DOMAIN-SUFFIX,wx.qq.com
+# 微信/QQ 图片与静态资源
+DOMAIN-SUFFIX,gtimg.com
+
+# --- 生活出行类 ---
+# 美团
+DOMAIN-SUFFIX,meituan.com
+# 美团
+DOMAIN-SUFFIX,sankuai.com
+# 大众点评（美团系）
+DOMAIN-SUFFIX,dianping.com
+# 饿了么
+DOMAIN-SUFFIX,ele.me
+# 高德地图
+DOMAIN-SUFFIX,amap.com
+# 滴滴
+DOMAIN-SUFFIX,didiglobal.com
+# 滴滴
+DOMAIN-SUFFIX,didichuxing.com
+# 铁路 12306
+DOMAIN-SUFFIX,12306.cn
+
+# --- 娱乐类（视频/音乐/社交内容） ---
+# B站
+DOMAIN-SUFFIX,bilibili.com
+# B站视频流
+DOMAIN-SUFFIX,bilivideo.com
+# 抖音
+DOMAIN-SUFFIX,douyin.com
+# 抖音
+DOMAIN-SUFFIX,iesdouyin.com
+# 快手
+DOMAIN-SUFFIX,kuaishou.com
+# 小红书
+DOMAIN-SUFFIX,xiaohongshu.com
+# 小红书图片与静态资源
+DOMAIN-SUFFIX,xhscdn.com
+# 网易云音乐
+DOMAIN-SUFFIX,music.163.com
+# 腾讯视频
+DOMAIN-SUFFIX,v.qq.com
+# 爱奇艺
+DOMAIN-SUFFIX,iqiyi.com
+# 爱奇艺
+DOMAIN-SUFFIX,qiyi.com
 
 # --- 政务服务类（随申办/交管12123/公积金/社保等，经常只认境内 IP） ---
+# 随申办（上海市政府）
+DOMAIN-SUFFIX,sh.gov.cn
+# 交管 12123
+DOMAIN-SUFFIX,122.gov.cn
+# 交管 12123
+DOMAIN-SUFFIX,12123.com
 
 # --- 运营商通讯类（移动/联通/电信营业厅 App，查 IP 归属） ---
-
-# --- 流媒体类 ---
-
-# --- 体育类 ---
+# 中国移动
+DOMAIN-SUFFIX,10086.cn
+# 中国移动
+DOMAIN-SUFFIX,chinamobile.com
+# 中国联通
+DOMAIN-SUFFIX,10010.com
+# 中国联通
+DOMAIN-SUFFIX,chinaunicom.com
+# 中国电信
+DOMAIN-SUFFIX,189.cn
+# 中国电信
+DOMAIN-SUFFIX,chinatelecom.com.cn
 
 # --- 其他 ---
