@@ -216,6 +216,12 @@ DOMAIN-SUFFIX,netease.com
 DOMAIN-SUFFIX,163.com
 # 网易邮箱
 DOMAIN-SUFFIX,126.com
+# 网易邮箱
+DOMAIN-SUFFIX,yeah.net
+# 网易静态资源
+DOMAIN-SUFFIX,126.net
+# 网易有道
+DOMAIN-SUFFIX,youdao.com
 # 搜狐
 DOMAIN-SUFFIX,sohu.com
 # 新浪
