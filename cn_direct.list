@@ -102,6 +102,10 @@ DOMAIN-SUFFIX,cainiao.com
 DOMAIN-SUFFIX,1688.com
 # 口碑（阿里系本地生活）
 DOMAIN-SUFFIX,koubei.com
+# 唯品会
+DOMAIN-SUFFIX,vip.com
+# 苏宁易购
+DOMAIN-SUFFIX,suning.com
 
 # --- 通讯社交类 ---
 # 腾讯系：qq.com 覆盖 QQ/QQ邮箱/腾讯视频等子域名（用户明确要求全覆盖；
@@ -176,6 +180,18 @@ DOMAIN-SUFFIX,sh.gov.cn
 DOMAIN-SUFFIX,122.gov.cn
 # 交管 12123
 DOMAIN-SUFFIX,12123.com
+# 国家税务总局/个人所得税
+DOMAIN-SUFFIX,chinatax.gov.cn
+# 海关总署/掌上海关
+DOMAIN-SUFFIX,customs.gov.cn
+# 上海住房公积金（新域名）
+DOMAIN-SUFFIX,shzfgjj.cn
+# 上海住房公积金（原域名，2025-10-25 起停用，保留兼容）
+DOMAIN-SUFFIX,shgjj.com
+# 国家医保局
+DOMAIN-SUFFIX,nhsa.gov.cn
+# 国家政务服务平台
+DOMAIN-SUFFIX,gjzwfw.gov.cn
 
 # --- 运营商通讯类（移动/联通/电信营业厅 App，查 IP 归属） ---
 # 中国移动
@@ -204,6 +220,34 @@ DOMAIN-SUFFIX,aliyun.com
 DOMAIN-SUFFIX,alibabacloud.com
 # 阿里云对象存储等
 DOMAIN-SUFFIX,aliyuncs.com
+
+# --- 快递物流类 ---
+# 顺丰速运
+DOMAIN-SUFFIX,sf-express.com
+# 中通快递
+DOMAIN-SUFFIX,zto.com
+# 圆通速递
+DOMAIN-SUFFIX,yto.net.cn
+# 申通快递
+DOMAIN-SUFFIX,sto.cn
+# 韵达快递
+DOMAIN-SUFFIX,yundaex.com
+# 极兔速递
+DOMAIN-SUFFIX,jtexpress.com.cn
+# 中国邮政速递 EMS
+DOMAIN-SUFFIX,ems.com.cn
+# 中国邮政
+DOMAIN-SUFFIX,chinapost.com.cn
+# 京东物流
+DOMAIN-SUFFIX,jdl.com
+# 德邦快递
+DOMAIN-SUFFIX,deppon.com
+# 丰巢
+DOMAIN-SUFFIX,fcbox.com
+# 跨越速运
+DOMAIN-SUFFIX,kuayue.com
+# 安能物流
+DOMAIN-SUFFIX,annto.com
 
 # --- 其他大厂类 ---
 # 百度
