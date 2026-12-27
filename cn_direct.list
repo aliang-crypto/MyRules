@@ -11,6 +11,8 @@
 # 适用平台：Shadowrocket / Surge
 # 2026-12-27 扩充：常用国内 App 核心域名后缀按类别补齐，
 # 避免落到后面 China 大列表/GEOIP 海外解析导致国内 App 打开慢。
+# 同日再扩充：腾讯系（QQ/邮箱/腾讯云等）与阿里系（阿里云/蚂蚁/菜鸟/
+# 钉钉/优酷等）主要域名，及百度/字节/网易/搜狐/微博等大厂核心后缀。
 # ==========================================
 
 # --- 银行金融类（银行/支付，风控查 IP 最严） ---
@@ -25,6 +27,10 @@ DOMAIN-SUFFIX,tenpay.com
 DOMAIN-SUFFIX,unionpay.com
 # 云闪付
 DOMAIN-SUFFIX,95516.com
+# 蚂蚁集团（支付宝母公司）
+DOMAIN-SUFFIX,antgroup.com
+# 网商银行（蚂蚁系）
+DOMAIN-SUFFIX,mybank.cn
 # 银行 18 家（国有大行 + 主要股份制）
 # 工商银行
 DOMAIN-SUFFIX,icbc.com.cn
@@ -90,9 +96,24 @@ DOMAIN-SUFFIX,yangkeduo.com
 DOMAIN-SUFFIX,goofish.com
 # 得物
 DOMAIN-SUFFIX,dewu.com
+# 菜鸟（阿里系物流）
+DOMAIN-SUFFIX,cainiao.com
+# 1688（阿里系批发）
+DOMAIN-SUFFIX,1688.com
+# 口碑（阿里系本地生活）
+DOMAIN-SUFFIX,koubei.com
 
 # --- 通讯社交类 ---
-# 注意：不用裸 qq.com（太宽），微信/QQ 用具体后缀
+# 腾讯系：qq.com 覆盖 QQ/QQ邮箱/腾讯视频等子域名（用户明确要求全覆盖；
+# 私有分组在 cn_direct 之前，加密/AI 规则不受影响）
+# QQ / QQ邮箱等腾讯系子域名
+DOMAIN-SUFFIX,qq.com
+# 腾讯
+DOMAIN-SUFFIX,tencent.com
+# 微信国际版域名
+DOMAIN-SUFFIX,wechat.com
+# QQ邮箱
+DOMAIN-SUFFIX,qqmail.com
 # 微信
 DOMAIN-SUFFIX,weixin.qq.com
 # 微信
@@ -117,6 +138,8 @@ DOMAIN-SUFFIX,didiglobal.com
 DOMAIN-SUFFIX,didichuxing.com
 # 铁路 12306
 DOMAIN-SUFFIX,12306.cn
+# 钉钉（阿里系办公）
+DOMAIN-SUFFIX,dingtalk.com
 
 # --- 娱乐类（视频/音乐/社交内容） ---
 # B站
@@ -141,6 +164,10 @@ DOMAIN-SUFFIX,v.qq.com
 DOMAIN-SUFFIX,iqiyi.com
 # 爱奇艺
 DOMAIN-SUFFIX,qiyi.com
+# 腾讯音乐（QQ音乐等）
+DOMAIN-SUFFIX,tencentmusic.com
+# 优酷（阿里系视频）
+DOMAIN-SUFFIX,youku.com
 
 # --- 政务服务类（随申办/交管12123/公积金/社保等，经常只认境内 IP） ---
 # 随申办（上海市政府）
@@ -163,5 +190,37 @@ DOMAIN-SUFFIX,chinaunicom.com
 DOMAIN-SUFFIX,189.cn
 # 中国电信
 DOMAIN-SUFFIX,chinatelecom.com.cn
+
+# --- 大厂云服务类（腾讯云/阿里云） ---
+# 腾讯云
+DOMAIN-SUFFIX,tencentcloud.com
+# 腾讯云
+DOMAIN-SUFFIX,qcloud.com
+# 腾讯云对象存储等
+DOMAIN-SUFFIX,myqcloud.com
+# 阿里云
+DOMAIN-SUFFIX,aliyun.com
+# 阿里云国际
+DOMAIN-SUFFIX,alibabacloud.com
+# 阿里云对象存储等
+DOMAIN-SUFFIX,aliyuncs.com
+
+# --- 其他大厂类 ---
+# 百度
+DOMAIN-SUFFIX,baidu.com
+# 字节跳动
+DOMAIN-SUFFIX,bytedance.com
+# 网易
+DOMAIN-SUFFIX,netease.com
+# 网易邮箱
+DOMAIN-SUFFIX,163.com
+# 网易邮箱
+DOMAIN-SUFFIX,126.com
+# 搜狐
+DOMAIN-SUFFIX,sohu.com
+# 新浪
+DOMAIN-SUFFIX,sina.com.cn
+# 微博
+DOMAIN-SUFFIX,weibo.com
 
 # --- 其他 ---
