@@ -42,3 +42,42 @@ DOMAIN-SUFFIX,hsbc.co.uk
 
 # --- Three UK ---
 DOMAIN-SUFFIX,three.co.uk
+
+# --- NatWest ---
+DOMAIN-SUFFIX,natwest.com
+
+# --- Santander UK ---
+DOMAIN-SUFFIX,santander.co.uk
+
+# --- Halifax ---
+DOMAIN-SUFFIX,halifax.co.uk
+
+# --- Nationwide ---
+DOMAIN-SUFFIX,nationwide.co.uk
+
+# --- TSB ---
+DOMAIN-SUFFIX,tsb.co.uk
+
+# --- Metro Bank ---
+DOMAIN-SUFFIX,metrobankonline.co.uk
+
+# --- First Direct ---
+DOMAIN-SUFFIX,firstdirect.com
+
+# --- GOV.UK（含 HMRC 等子域）---
+DOMAIN-SUFFIX,gov.uk
+
+# --- VOXI ---
+DOMAIN-SUFFIX,voxi.co.uk
+
+# --- giffgaff ---
+DOMAIN-SUFFIX,giffgaff.com
+
+# --- Lebara UK ---
+DOMAIN-SUFFIX,lebara.co.uk
+
+# --- CMLink ---
+DOMAIN-SUFFIX,cmlink.com
+
+# --- CTExcel ---
+DOMAIN-SUFFIX,ctexcel.com
