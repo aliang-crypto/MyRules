@@ -17,18 +17,22 @@ jobs:
           # 1. 下载 Johnshall 懒人配置含策略组底座
           curl -s -o base.conf "https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/master/lazy_group.conf"
 
-          # 2. 准备你的私有前置规则（四路线，指向自建分组）
-          #    - oldmoney.list → DIRECT（境外金融，直连不需要分组）
+          # 2. 准备你的私有前置规则（五路线，指向自建分组）
+          #    - uk_finance.list → UK（英区金融电信，英区账号须英国出口；2027-01-02 新增）
+          #    - oldmoney.list → DIRECT（境外金融直连，含 iFAST/Wise，不进 UK）
           #    - cn_direct.list → DIRECT（国区设备直连，直连不需要分组）
           #    - crypto_hk.list → HK（自建香港分组）
           #    - crypto_tw.list → TW（自建台湾分组）
           #    - ai_us.list → US（自建美国分组）
           cat << 'EOF' > custom_rules.txt
           # ==========================
-          # 🚀 私有核心分流强注入层（四路线）
-          # 1. 传统金融 → DIRECT / 2. 预测市场 → HK /
+          # 🚀 私有核心分流强注入层（五路线）
+          # 0. 英区金融 → UK / 1. 传统金融 → DIRECT / 2. 预测市场 → HK /
           # 3. 加密全量 → TW / 4. AI流媒体 → US
           # ==========================
+          # Sovm 面板：无公网解析，必须走舰队节点代理远程解析（节点 hosts 已静态指向 PHX tailnet）
+          DOMAIN,sovm.ccops.eu.cc,US
+          RULE-SET,https://cdn.jsdelivr.net/gh/aliang-crypto/MyRules@main/uk_finance.list,UK
           RULE-SET,https://cdn.jsdelivr.net/gh/aliang-crypto/MyRules@main/oldmoney.list,DIRECT
           RULE-SET,https://testingcf.jsdelivr.net/gh/aliang-crypto/MyRules@main/cn_direct.list,DIRECT
           RULE-SET,https://cdn.jsdelivr.net/gh/aliang-crypto/MyRules@main/crypto_hk.list,HK
@@ -42,8 +46,9 @@ jobs:
 
           # 4. 注入自建策略分组（[Proxy Group] 段顶部）
           #    默认指向已写死，下载即用，不用手动点选：
-          #    US-AUTO → url-test 自动测速（DMIT 三主力节点，出口 IP 同一台，不跳 IP）；US 默认 US-AUTO，手动可切 DMIT-HY2 / DIRECT；TW → 台湾节点；HK → 香港节点。
-          sed -i '/^\[Proxy Group\]/a US-AUTO = url-test,DMIT-HY2,DMIT-TUIC,DMIT-VLESS,url=http://www.gstatic.com/generate_204,interval=300,tolerance=100\nUS = select,US-AUTO,DMIT-HY2,DIRECT,policy-select-name=US-AUTO\nTW = select,台湾节点,DIRECT,policy-select-name=台湾节点\nHK = select,香港节点,DIRECT,policy-select-name=香港节点' base.conf
+          #    US-AUTO → url-test 自动测速（DMIT 三主力节点，出口 IP 同一台，不跳 IP）；US 默认 US-AUTO，手动可切 DMIT-HY2 / DIRECT；TW → 台湾节点；HK → 香港节点；UK → 英国节点（2027-01-02 新增，底座无英国节点组，一并注入）。
+          sed -i '/^\[Proxy Group\]/a US-AUTO = url-test,DMIT-HY2,DMIT-TUIC,DMIT-VLESS,url=http://www.gstatic.com/generate_204,interval=300,tolerance=100\nUS = select,US-AUTO,DMIT-HY2,DIRECT,policy-select-name=US-AUTO\nTW = select,台湾节点,DIRECT,policy-select-name=台湾节点\nHK = select,香港节点,DIRECT,policy-select-name=香港节点\nUK = select,英国节点,DIRECT,policy-select-name=英国节点' base.conf
+          sed -i '/^美国节点 = url-test/a 英国节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=0,timeout=5,select=0,policy-regex-filter=🇬🇧|UK|London|英国|伦敦' base.conf
 
           # 5. 未命中流量 FINAL → US（原底座为 FINAL,PROXY，注意逗号格式）
           sed -i 's|^FINAL,.*|FINAL,US|' base.conf
@@ -57,6 +62,14 @@ jobs:
           #    所有服务分组自动跟随（国区设备切 GCP 节点时不用逐个改）。
           sed -i '/^[^#].*policy-select-name=PROXY$/s/= select,/= select,US,/' base.conf
           sed -i '/^[^#].*policy-select-name=PROXY$/s/policy-select-name=PROXY$/policy-select-name=US/' base.conf
+
+          # 5d. PayPal 默认走 UK（2027-01-02 定英区为主；必须在 5c 之后跑，
+          #     把 5c 刚设的 US 默认改成 UK，组内保留 US 可手动切）。
+          sed -i 's|^PayPal = select,US,|PayPal = select,UK,US,|' base.conf
+          sed -i 's|^\(PayPal = .*美国节点\),policy-select-name=US|\1,英国节点,policy-select-name=UK|' base.conf
+
+          # 5e. Sovm 面板 Host 映射（规则行在 custom_rules 里，Host 行在此注入）
+          sed -i '/^\[Host\]/a sovm.ccops.eu.cc = 100.95.159.26' base.conf
 
           # 6. 覆盖 DNS 与通用设置（个人偏好，一次写死，以后不用在小火箭里手动改）
           #    以下对照手机端截图整理：
