@@ -1,0 +1,44 @@
+# ==========================================
+# 🇬🇧 英区金融电信规则库 (uk_finance.list)
+# 策略：UK（自建英国分组，英区账号须英国出口，防风控判地区跳变）
+# 说明：只收英区金融/电信核心后缀。iFAST、Wise 不在此列，
+#       保持 oldmoney.list 直连（DIRECT），用户 2027-01-02 确认。
+# 适用平台：Shadowrocket / Surge
+# ==========================================
+
+# --- PayPal（英区为主）---
+DOMAIN-SUFFIX,paypal.com
+DOMAIN-SUFFIX,paypal.co.uk
+DOMAIN-SUFFIX,paypalobjects.com
+
+# --- LemFi ---
+DOMAIN-SUFFIX,lemfi.com
+
+# --- 万里汇 WorldFirst ---
+DOMAIN-SUFFIX,worldfirst.com
+
+# --- TransferGo ---
+DOMAIN-SUFFIX,transfergo.com
+
+# --- Lloyds Bank（小马）---
+DOMAIN-SUFFIX,lloydsbank.com
+DOMAIN-SUFFIX,lloydsbank.co.uk
+
+# --- Monzo ---
+DOMAIN-SUFFIX,monzo.com
+
+# --- Revolut ---
+DOMAIN-SUFFIX,revolut.com
+
+# --- Starling Bank ---
+DOMAIN-SUFFIX,starlingbank.com
+
+# --- Barclays ---
+DOMAIN-SUFFIX,barclays.co.uk
+DOMAIN-SUFFIX,barclays.com
+
+# --- HSBC UK ---
+DOMAIN-SUFFIX,hsbc.co.uk
+
+# --- Three UK ---
+DOMAIN-SUFFIX,three.co.uk
